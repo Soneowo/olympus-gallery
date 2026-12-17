@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e2142">
+  <meta name="description" content="神相 · 奥林匹斯。三幕可触摸的古希腊神话肖像，长按画面，循着金光变换神相。">
+  <meta property="og:title" content="神相 · 奥林匹斯 | Olympus">
+  <meta property="og:description" content="按住画面，在雅典娜、阿佛洛狄忒和阿耳忒弥斯之间幻化。轻触冠饰与眉眼，走近十二处肖像细节。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://soneowo.github.io/olympus-gallery/">
+  <meta property="og:image" content="https://soneowo.github.io/olympus-gallery/preview/desktop.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" href="assets/athena.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/acropolis.webp" fetchpriority="high">
+  <title>神相 · 奥林匹斯 | Olympus</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230a2148' d='M0 0H32V32H0z'/%3E%3Cpath fill='%23ffe2a5' d='M16 2L30 11H2ZM6 13H9V26H6ZM14 13H18V26H14ZM23 13H26V26H23ZM3 28H29V30H3Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/exhibit.css">
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="temple" viewBox="0 0 54 54">
+      <path d="M2 17 27 4l25 13H2Zm9-2 16-8 16 8M6 20h42M9 44h36M5 48h44M3 51h48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/>
+      <path d="M27 9.6 28 12l3 1-3 1-1 2.6-1-2.6-3-1 3-1Zm-19 13h8v2h-1.8l.55 16h-5.5l.55-16H8zm10 0h8v2h-1.8l.55 16h-5.5l.55-16H18zm10 0h8v2h-1.8l.55 16h-5.5l.55-16H28zm10 0h8v2h-1.8l.55 16h-5.5l.55-16H38z" stroke="none" fill="currentColor"/>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 0C17.7 13 19 14.5 32 16 19 17.6 17.7 19 16 32 14.3 19 13 17.6 0 16 13 14.5 14.3 13 16 0Z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6.5 3.7 19.7 12 6.5 20.3Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 4v16m8-16v16" stroke-width="2.3"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+    <symbol id="contract" viewBox="0 0 24 24"><path d="M3 9h6V3m12 6h-6V3M9 21v-6H3m12 6v-6h6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 36 24"><path d="M2 12h31M23 3q3.5 6 10 9-6.5 3-10 9"/></symbol>
+    <symbol id="zoom" viewBox="0 0 28 28"><circle cx="11.8" cy="11.8" r="8.2"/><path d="m17.9 17.9 7.1 7.1M8 11.8h7.6M11.8 8v7.6"/></symbol>
+    <symbol id="close" viewBox="0 0 28 28"><path d="m5 5 18 18M5 23 23 5"/></symbol>
+    <symbol id="seal" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="45.5" stroke-width=".8" opacity=".72"/>
+      <path d="M51 10a40 40 0 1 1-2 0" stroke-width="1.45"/>
+      <path fill="currentColor" stroke="none" d="M50 0 54 5 50 12 46 5ZM50 100l-3-5 3-5 3 5ZM0 50l5-3 5 3-5 3ZM100 50l-5 3-5-3 5-3Z"/>
+      <g transform="translate(50 50)">
+        <path d="M0-30 5-9 17-17 9-5 30 0 9 5 17 17 5 9 0 30-5 9-17 17-9 5-30 0-9-5-17-17-5-9Z" stroke-width=".9"/>
+        <path d="M0-30 3-4 30 0 3 4 0 30-3 4-30 0-3-4Z" stroke="none" fill="currentColor"/>
+        <circle r="5" stroke-width="1" fill="#4d4e57"/>
+        <circle r="2.3" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+  </svg>
+  <main id="hall" data-form="0" tabindex="-1">
+    <div class="underpaint"></div>
+    <canvas id="painting" aria-hidden="true"></canvas>
+    <canvas id="air" aria-hidden="true"></canvas>
+    <div id="surface" aria-label="在画面上长按幻化，左右滑动或滚动切换神相"></div>
+    <header>
+      <div class="brand"><svg><use href="#temple"/></svg><span>Olympus</span></div>
+      <nav aria-label="展厅控制">
+        <button id="tour" type="button" aria-label="自动巡展" aria-pressed="false" title="自动巡展 (P)">
+          <svg><use href="#play"/></svg><span>自动巡展</span>
+        </button>
+        <span class="vr"></span>
+        <button id="sound" type="button" aria-label="打开音乐" aria-pressed="false" title="打开音乐 (M)"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+        <button id="screen" type="button" aria-label="全屏" title="全屏 (F)"><svg><use href="#expand"/></svg></button>
+      </nav>
+    </header>
+    <section class="hero" aria-label="当前神相">
+      <div id="titles" aria-live="polite" aria-atomic="true">
+        <div class="super"><i></i><svg><use href="#spark"/></svg><span id="domain">Goddess of Wisdom</span></div>
+        <h1 lang="en" id="name">Athena</h1>
+        <div class="translation"><span id="cname">雅典娜</span><b></b><span id="office">智慧与战争女神</span></div>
+      </div>
+      <button id="invoke" type="button" aria-label="长按幻化，或点击切换到下一神相" title="按住预览，按满或轻点完成幻化（空格）">
+        <span class="disc">
+          <svg class="sigil"><use href="#seal"/></svg>
+          <svg class="meter" viewBox="0 0 100 100"><circle id="holdline" cx="50" cy="50" r="46" pathLength="1"/></svg>
+        </span>
+        <span class="invitation">长按幻化</span>
+        <span class="fletch" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </section>
+    <footer>
+      <div class="selection" role="group" aria-label="切换神相">
+        <button class="arrow prev" type="button" aria-label="上一神相" title="上一神相 (←)"><svg><use href="#arrow"/></svg></button>
+        <div class="cameos">
+          <button class="cameo" type="button" data-to="0" aria-label="雅典娜" aria-pressed="true" title="雅典娜 (1)"><span><img alt="" src="assets/athena.webp" draggable="false"></span></button>
+          <button class="cameo" type="button" data-to="1" aria-label="阿佛洛狄忒" aria-pressed="false" title="阿佛洛狄忒 (2)"><span><img alt="" src="assets/aphrodite.webp" draggable="false"></span></button>
+          <button class="cameo" type="button" data-to="2" aria-label="阿耳忒弥斯" aria-pressed="false" title="阿耳忒弥斯 (3)"><span><img alt="" src="assets/artemis.webp" draggable="false"></span></button>
+        </div>
+        <button class="arrow next" type="button" aria-label="下一神相" title="下一神相 (→)"><svg><use href="#arrow"/></svg></button>
+      </div>
+      <button id="inspect" type="button" title="细赏画作 (D)"><svg><use href="#zoom"/></svg><span>细赏画作</span></button>
+    </footer>
+    <section id="detail" aria-label="细赏画作" aria-hidden="true" inert>
+      <button id="leave" type="button" title="返回展厅 (Esc)"><svg><use href="#close"/></svg><span>返回展厅</span></button>
+      <div class="notes">
+        <div class="super"><i></i><svg><use href="#spark"/></svg><span id="detailName">ATHENA</span></div>
+        <div class="copy" aria-live="polite"><h2></h2><p></p></div>
+        <div class="tabs" role="group" aria-label="观赏位置"></div>
+      </div>
+      <div class="focusrail" aria-label="局部特写"></div>
+    </section>
+    <div id="tourline"></div>
+    <div id="feedback" role="status"></div>
+  </main>
+  <script src="src/gallery.js"></script>
+  <script src="src/renderer.js"></script>
+  <script src="src/air.js"></script>
+  <script src="src/lyre.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

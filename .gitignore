@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+work/
+*.mp4
+*.zip
+神相·奥林匹斯.html
+.DS_Store
+Thumbs.db

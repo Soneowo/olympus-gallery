@@ -1,0 +1,26 @@
+《神相 · 奥林匹斯》源文件
+
+打包
+目录内含成品所用的六幅静态原画和两个字体子集。使用 Python 3.10 或更高版本运行 python build.py，会在当前目录生成单文件网页。打包只需标准库。
+开发时可在源码目录执行 python -m http.server 8000 --bind 127.0.0.1，再访问 http://127.0.0.1:8000/ 。如需直接双击运行，请使用打包后的单文件版，避免本地图片的跨域限制。
+
+分工
+index.html 负责界面与矢量图标，src/exhibit.css 负责字体、排版和移动适配。
+src/gallery.js 存放三幕文案、局部特写坐标以及高光位置。
+src/renderer.js 实现多层镜头、天球刻度、光照、换装着色器和降级绘制。
+src/air.js 实现叶片与花瓣的曲面投影、金屑轨迹、发丝和珠宝高光。
+src/lyre.js 生成乐器音色、旋律和混响。
+src/app.js 处理手势、键盘、巡展和细节镜头。
+
+素材
+assets 里的 athena、aphrodite、artemis 为透明人物，acropolis、cyprus、arcadia 为对应风景。本作根据古希腊神话意象制作六幅静帧，未从参考网站提取图像，未使用真人照片或第三方音频采样。造型属于艺术演绎。
+
+字体
+Cormorant Garamond，The Cormorant Project Authors
+https://github.com/google/fonts/tree/main/ofl/cormorantgaramond
+Noto Serif SC，Google
+https://github.com/google/fonts/tree/main/ofl/notoserifsc
+两款字体均按 SIL Open Font License 1.1 使用，许可文本在 license 目录。成品内嵌 WOFF2 字符子集。新增文案若超出子集范围，浏览器会回退至系统字体。
+
+演示采集（可选）
+生成单文件网页后，在源码目录内用已安装 Chrome、playwright 和 imageio-ffmpeg 的 Python 环境运行 python 录制演示.py。脚本按固定时间间隔驱动浏览器页面，采集 1,200 帧并加上合成音轨，生成 Olympus.mp4。录制依赖仅用于视频采集，网页本身不需要它们。
